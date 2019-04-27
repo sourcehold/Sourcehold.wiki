@@ -65,8 +65,8 @@ Stores one header for each of the following images. Header as follows:
 2. uint16: height
 3. uint16: Image x offset
 4. uint16: Image y offset
-5. uint8 : Part ID
-6. uint8 : Number of sub-parts
+5. uint8: Part ID
+6. uint8: Number of sub-parts
 7. uint16: Y offset of the tile (if any)
 
 #### Image entries:
