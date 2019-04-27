@@ -85,10 +85,11 @@ Calculate the xy position of each pixel like this (placed in a 30x16 image):
 `x = 15 - line_width_lut[current_line] / 2 + current_pixel_in_line; y = current_line;`
 
 ## Mlb
-#### File outline:
-* Section header (20 bytes)
-* Text string (UTF-16LE)
-* ...
+#### File structure:
+1. Number of entries (4 bytes)
+2. Section header (16 bytes)
+3. Text string (UTF-16LE)
+4. Goto 2
 
 #### Section header:
-Todo (probably stores length somewhere).
+Todo
