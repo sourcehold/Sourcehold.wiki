@@ -86,10 +86,13 @@ Calculate the xy position of each pixel like this (placed in a 30x16 image):
 
 ## Mlb
 #### File structure:
-1. Number of entries (4 bytes)
-2. Section header (16 bytes)
-3. Text string (UTF-16LE)
-4. Goto 2
+* Number of entries (4 bytes)
+* Section header (16 bytes)
+* Text string (UTF-16LE)
+* Goto 2
 
 #### Section header:
-Todo
+1. uint32_t: Unknown
+2. uint32_t: Unknown
+3. uint32_t: Unknown (some sort of flag?)
+4. uint32_t: Number of characters in string
