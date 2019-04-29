@@ -91,11 +91,31 @@ and no scenario description is given:
 * 0x43A77: Popularity (1 byte, 0x00 - 0x64)
 * 0x439C7: Year (2 bytes)
 * 0x439CB: Month (1 byte, January = 0x00)
-* 0x439D7: Starting goods (4 bytes each, signed). Order:
-  - 
-  - 
-  - 
-  - 
+* 0x439D7: Starting goods (4 bytes each, signed). Order (incomplete):
+  * Wood
+  * Hops
+  * Stone
+  * ?
+  * ?
+  * Iron
+  * ?
+  * Tar
+  * Grain
+  * Bread
+  * Cheese
+  * Meat
+  * Apples
+  * Beer
+  * Gold
+  * ?
+  * Bows
+  * Crossbows
+  * Spears
+  * Pikes
+  * Maces
+  * Swords
+  * Leather armor
+  * Armor
 
 ## Mlb
 #### File structure:
