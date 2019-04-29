@@ -84,6 +84,19 @@ Calculate the xy position of each pixel like this (placed in a 30x16 image):
 
 `x = 15 - line_width_lut[current_line] / 2 + current_pixel_in_line; y = current_line;`
 
+## Map
+The map file format is currently unknown (at least mostly).
+Here's some stuff I found out, assuming 160x160 map size
+and no scenario description is given:
+* 0x43A77: Popularity (1 byte, 0x00 - 0x64)
+* 0x439C7: Year (2 bytes)
+* 0x439CB: Month (1 byte, January = 0x00)
+* 0x439D7: Starting goods (4 bytes each, signed). Order:
+  - 
+  - 
+  - 
+  - 
+
 ## Mlb
 #### File structure:
 * Number of entries (4 bytes)
