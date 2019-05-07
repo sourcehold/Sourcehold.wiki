@@ -79,7 +79,7 @@ of pixels. For multi-colored units, find color like this:
 
 #### Tile image:
 Placed under each image part. Consist of 16 lines of varying width. The individual widths are:
-**2, 6, 10, 14, 18, 22, 26, 30, 30, 26, 22, 18, 14, 10, 6, 2**.
+`2, 6, 10, 14, 18, 22, 26, 30, 30, 26, 22, 18, 14, 10, 6, 2`.
 Calculate the xy position of each pixel like this (placed in a 30x16 image):
 
 `x = 15 - line_width_lut[current_line] / 2 + current_pixel_in_line; y = current_line;`
@@ -88,6 +88,22 @@ Calculate the xy position of each pixel like this (placed in a 30x16 image):
 The map file format is currently unknown (at least mostly).
 Here's some stuff I found out, assuming 160x160 map size
 and no scenario description is given:
+
+#### Header:
+1. uint32_t: Magic number (always 0xFFFFFFFF)
+2. uint32_t: Unknown (probably a counter of some sort)
+3. uint32_t: Unknown (always 0x409E0000)
+4. uint32_t: Length of the map preview in pixels
+
+#### Random stuff (TODO)
+* The second header entry seems to be related to the shifting around of bytes
+* From 0xCD to 0x139, there's some block of data
+* The byte pattern `80 1F C0 0F E0 07 F0 03 F8 01 FC 00 7E 00 3f` repeats a lot
+* At least two blocks of data always start with `C0 D4 01 00`
+
+Since the file changes around in a (so far) seemingly random way,
+the following offsets are wrong but can be used to calculate the relative offsets.
+
 * 0x43A77: Popularity (1 byte, 0x00 - 0x64)
 * 0x439C7: Year (2 bytes)
 * 0x439CB: Month (1 byte, January = 0x00)
