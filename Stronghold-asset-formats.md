@@ -99,6 +99,9 @@ and no scenario description is given:
 * The byte pattern `80 1F C0 0F E0 07 F0 03 F8 01 FC 00 7E 00 3f` repeats a lot
 * At least two blocks of data always start with `C0 D4 01 00`
 * The map data is stored in two halves, i.e. top-right edge and bottom-left edge
+* The tile data is stored as such: After the header, description etc. is a block of zero's,
+  then the word 0xF407, then the data for the first map part, followed by 0xF407 and the second part.
+  Changing some of these bytes around will mess up the corresponding map part. 
 
 Since the file changes around in a (so far) seemingly random way,
 the following offsets are wrong but can be used to calculate the relative offsets.
