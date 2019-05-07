@@ -7,10 +7,8 @@ The following descriptions assume little-endian is used.
 * Compressed pixel data
 
 #### Header:
-1. uint16: Width
-2. uint16: Unknown
-3. uint16: Height
-4. uint16: Unknown
+1. uint32: Width
+2. uint32: Height
 
 #### Pixel format:
 Single uint16 (big-endian). First bit is unknown (alpha?), 5 bits red, 5 bits green, 5 bits blue. 
