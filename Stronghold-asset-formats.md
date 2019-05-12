@@ -137,13 +137,14 @@ the following offsets are wrong but can be used to calculate the relative offset
 
 ## Mlb
 #### File structure:
-* Number of entries (4 bytes)
-* Section header (16 bytes)
+* Number of entries (1 byte)
+* Section header (18 bytes)
 * Text string (UTF-16LE)
 * Goto 2
 
 #### Section header:
 1. uint32_t: Unknown
-2. uint32_t: Unknown
+2. uint32_t: Unknown (some sort of flag?)
 3. uint32_t: Unknown (some sort of flag?)
-4. uint32_t: Number of characters in string
+4. uint16_t: Unknown
+5. uint32_t: Number of characters in string
