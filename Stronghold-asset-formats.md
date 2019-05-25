@@ -136,6 +136,7 @@ the following offsets are wrong but can be used to calculate the relative offset
   * Armor
 
 ## Mlb
+Stores scenario descriptions.
 #### File structure:
 * Number of entries (1 byte)
 * Section header (18 bytes)
@@ -148,3 +149,19 @@ the following offsets are wrong but can be used to calculate the relative offset
 3. uint32_t: Unknown (some sort of flag?)
 4. uint16_t: Unknown
 5. uint32_t: Number of characters in string
+
+## Cfg
+Binary config file, always 826 bytes long. Assuming
+the file is filled with zeros, change the following offsets.
+
+#### Offsets:
+* 0x46: Username (UTF-16LE)
+* 0x23A: The string "Campai" (UTF-16LE)
+* 0x246: Game speed (uint8)
+* 0x24A: Bubble help flag (uint8)
+* 0x24E: Resolution (uint8)
+* 0x25A: Sound enabled flag (uint8)
+* 0x25E: Music volume (uint8, 0-100)
+* 0x262: SFX volume (uint8, 0-100)
+* 0x266: Speech volume (uint8, 0-100)
+* 0x292: Mouse pointer (uint8, 1 or 2)
