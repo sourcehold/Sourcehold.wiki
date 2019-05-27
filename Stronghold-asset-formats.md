@@ -96,7 +96,7 @@ and no scenario description is given:
 #### Random stuff (TODO)
 * The second header entry seems to be related to the shifting around of bytes
 * From 0xCD to 0x139, there's some block of data
-* The byte pattern `80 1F C0 0F E0 07 F0 03 F8 01 FC 00 7E 00 3f` repeats a lot
+* The byte pattern `C0 0F E0 07 F0 03 F8 01 FC 00 7E 00 3F 80 1F` (or a variation of it) repeats a lot
 * At least two blocks of data always start with `C0 D4 01 00`
 * The map data is stored in two halves, i.e. top-right edge and bottom-left edge
 * The tile data is stored as such: After the header, description etc. is a block of zero's,
