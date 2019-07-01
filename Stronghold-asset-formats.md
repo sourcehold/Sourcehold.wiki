@@ -103,7 +103,8 @@ and no scenario description is given:
   then the word 0xF407, then the data for the first map part, followed by 0xF407 and the second part.
   Changing some of these bytes around will mess up the corresponding map part. 
 * After the header and some data (presumably the map preview or description), there's the byte `5D`,
-maybe some marker or ID. 11 bytes after that, there appears to be some kind of locking mechanism (4 bytes), as changing any of them to nonzero will cause the map to be hidden in the loading menu.
+maybe some marker or ID. 8 bytes after that, there's one byte which seems to be the map type (invasion, etc).
+4 bytes after that, there appears to be some kind of locking mechanism (4 bytes), as changing any of them to nonzero will cause the map to be hidden in the loading menu.
 
 Since the file changes around in a (so far) seemingly random way,
 the following offsets are wrong but can be used to calculate the relative offsets.
