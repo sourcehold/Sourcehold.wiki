@@ -6,9 +6,12 @@ The following descriptions assume little-endian is used.
 * Header (8 bytes)
 * Compressed pixel data
 
-#### Header:
-1. uint32: Width
-2. uint32: Height
+```cpp
+struct TgxHeader {
+    uint32_t width;
+    uint32_t height;
+};
+```
 
 #### Pixel format:
 Single uint16 (big-endian). First bit is unknown (alpha?), 5 bits red, 5 bits green, 5 bits blue. 
@@ -31,16 +34,17 @@ The first 3 bits form the command. Valid commands are:
 * Image headers (16 bytes each)
 * Image entries
 
-#### Header:
-1. uint16: Magic number (always 0x4040)
-2. uint16: Unknown (Padding?)
-3. 2 x uint32 : Unknown
-4. uint32: Number of entries
-5. uint32: Unknown
-6. uint32: Type of stored entries
-7. 14 x uint32: Unknown
-8. uint32: Data size
-9. uint32: Unknown
+```cpp
+struct Gm1Header {
+    uint32_t u0[3];
+    uint32_t numberOfEntries;
+    uint32_t u1;
+    uint32_t dataType;
+    uint32_t u2[14];
+    uint32_t length;
+    uint32_t u3;
+};
+```
 
 #### Entry types:
 1. 0x01: Interface element (Tgx compressed)
@@ -58,14 +62,18 @@ Divided into 10 sections(unit colors), 256 colors of 2 bytes each.
 Stores a uint32 for each entry in the file (number denoted in header).
 
 #### Image headers:
-Stores one header for each of the following images. Header as follows:
-1. uint16: Width
-2. uint16: height
-3. uint16: Image x offset
-4. uint16: Image y offset
-5. uint8: Part ID
-6. uint8: Number of sub-parts
-7. uint16: Y offset of the tile (if any)
+Stores one header for each of the following images.
+```cpp
+struct ImageHeader {
+    uint16_t width;
+    uint16_t height;
+    uint16_t offsetX;
+    uint16_t offsetY;
+    uint8_t partID;
+    uint8_t numParts;
+    uint16_t tileOffsetY;
+};
+```
 
 #### Image entries:
 Depends on the stored entry type.
@@ -90,12 +98,15 @@ Stores scenario descriptions.
 * Text string (UTF-16LE)
 * Goto 2
 
-#### Section header:
-1. uint32_t: Unknown
-2. uint32_t: Unknown (some sort of flag?)
-3. uint32_t: Unknown (some sort of flag?)
-4. uint16_t: Unknown
-5. uint32_t: Number of characters in string
+```cpp
+struct SectionHeader {
+    uint32_t u0;
+    uint32_t u1;
+    uint32_t u2;
+    uint32_t u3;
+    uint32_t length;
+};
+```
 
 ## Cfg
 Binary config file, always 826 bytes long. Assuming
