@@ -108,6 +108,18 @@ struct SectionHeader {
 };
 ```
 
+## Tex
+Stores ingame text
+#### File structure:
+* Header (1000 bytes)
+* Strings, UTF-16LE, separated by zeros
+* Padding to 301000 bytes
+
+#### Header:
+TODO:
+Consist of uint32_t's, probably containing offsets to the strings. Maybe some sort
+of directory structure?
+
 ## Cfg
 Binary config file, always 826 bytes long. Assuming
 the file is filled with zeros, change the following offsets.
