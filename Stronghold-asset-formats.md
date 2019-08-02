@@ -116,9 +116,8 @@ Stores ingame text
 * Padding to 301000 bytes
 
 #### Header:
-TODO:
-Consist of uint32_t's, probably containing offsets to the strings. Maybe some sort
-of directory structure?
+The header is a series of uint32_t's, each containing the offset of one "logical section"
+from the header in characters. For example, 197 means the sections is located at 1000+197*2=1394.
 
 ## Cfg
 Binary config file, always 826 bytes long. Assuming
