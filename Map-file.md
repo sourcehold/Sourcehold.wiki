@@ -1,4 +1,6 @@
 The map file format is currently unknown (at least mostly).
+Parts of the map file are compressed using the PKWARE algorithm,
+a good resource to check out how it works is https://github.com/madler/zlib/blob/master/contrib/blast/.
 Here's some stuff I found out, assuming 160x160 map size
 and no scenario description is given:
 
@@ -9,14 +11,9 @@ and no scenario description is given:
 4. uint32_t: Length of the map preview in pixels
 
 #### Random stuff (TODO)
-* The second header entry seems to be related to the shifting around of bytes
-* From 0xCD to 0x139, there's some block of data
-* The byte pattern `C0 0F E0 07 F0 03 F8 01 FC 00 7E 00 3F 80 1F` (or a variation of it) repeats a lot
-* At least two blocks of data always start with `C0 D4 01 00`
+* The scenario description is stored right after the map preview, look for a 0x00
+followed by 0x04-0x06 to find the start of the compressed text
 * The map data is stored in two halves, i.e. top-right edge and bottom-left edge
-* The tile data is stored as such: After the header, description etc. is a block of zero's,
-  then the word 0xF407, then the data for the first map part, followed by 0xF407 and the second part.
-  Changing some of these bytes around will mess up the corresponding map part. 
 * After the header and some data (presumably the map preview or description), there's the byte `5D`,
 maybe some marker or ID. 8 bytes after that, there's one byte which seems to be the map type (invasion, etc).
 4 bytes after that, there appears to be some kind of locking mechanism (4 bytes), as changing any of them to nonzero will cause the map to be hidden in the loading menu.
