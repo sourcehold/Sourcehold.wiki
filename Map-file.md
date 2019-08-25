@@ -11,8 +11,9 @@ and no scenario description is given:
 4. uint32_t: Length of the map preview in pixels
 
 #### Random stuff (TODO)
-* The scenario description is stored right after the map preview, look for a 0x00
-followed by 0x04-0x06 to find the start of the compressed text
+* The mission description is stored right after the map preview, look for a 0x00
+followed by 0x04-0x06 to find the start of the compressed text, the uncompressed text
+is padded to 1000 byte length
 * The map data is stored in two halves, i.e. top-right edge and bottom-left edge
 * After the header and some data (presumably the map preview or description), there's the byte `5D`,
 maybe some marker or ID. 8 bytes after that, there's one byte which seems to be the map type (invasion, etc).
