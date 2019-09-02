@@ -12,7 +12,7 @@ and no scenario description is given:
 
 #### Random stuff (TODO)
 * The file is composed of multiple sections, some of which are compressed. They start
-with a 12-byte header (3 x uint32_t?), where bytes 4-8 specify the size of the following
+with a 12-byte header (3 x uint32_t?), where bytes 5-6 specify the size of the following
 block of compressed data
 * The mission description is stored right after the map preview, look for a 0x00
 followed by 0x04-0x06 to find the start of the compressed text, the uncompressed text
