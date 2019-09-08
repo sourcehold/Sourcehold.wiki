@@ -6,12 +6,6 @@ a good resource to check out how it works is https://github.com/madler/zlib/blob
 Here's some stuff I found out, assuming 160x160 map size
 and no scenario description is given:
 
-#### Header:
-1. uint32_t: Magic number (always 0xFFFFFFFF)
-2. uint32_t: Unknown (probably a counter of some sort)
-3. uint32_t: Unknown (always 0x409E0000)
-4. uint32_t: Length of the map preview in pixels
-
 #### Random stuff (TODO)
 * The file is composed of multiple sections, some of which are compressed. They start
 with a 12-byte header (3 x uint32_t):
