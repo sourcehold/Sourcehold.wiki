@@ -16,9 +16,18 @@ struct SectionHeader {
     uint32_t crc32;
 };
 ```
-* The mission description is stored right after the map preview, look for a 0x00
-followed by 0x04-0x06 to find the start of the compressed text, the uncompressed text
-is padded to 1000 byte length
+* The scenario description is stored right after the preview image. Following this section, there is this a structure as follows:
+```cpp
+struct ScenarioDesc {
+    uint32_t u1;    // mostly 0x21
+    uint32_t type;  // 0 if the description is stored as compressed text,
+                    // 1 if the index is used to display the description.
+    uint32_t index; // An index into a global string table (sh.tex)
+    uint32_t u2;    // always 0x3E8
+    // The section containing the compressed text starts here. It is always
+    // present, even if the index is being used instead.
+};
+```
 * At the very end of the file, the filename is encoded for campaign missions,
 every other defaults to "mission9.map"
 * The map data is stored in two halves, i.e. top-right edge and bottom-left edge
