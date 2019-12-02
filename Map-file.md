@@ -7,16 +7,17 @@ Here's some stuff I found out, assuming 160x160 map size
 and no scenario description is given:
 
 #### Random stuff (TODO)
-* The file is composed of multiple sections, some of which are compressed. They start
+* The file is composed of multiple sections, all of them are compressed. They start
 with a 12-byte header (3 x uint32_t):
 ```cpp
 struct SectionHeader {
     uint32_t uncompressedLen;
     uint32_t compressedLen;
     uint32_t crc32;
+    // PKWARE-compressed chunk starts here
 };
 ```
-* The scenario description is stored right after the preview image. Following this section, there is this a structure as follows:
+* The scenario description is stored right after the preview image. Following this section, there is a structure as follows:
 ```cpp
 struct ScenarioDesc {
     uint32_t u1;    // mostly 0x21
