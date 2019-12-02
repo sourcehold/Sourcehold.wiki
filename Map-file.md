@@ -20,7 +20,7 @@ struct SectionHeader {
 * The scenario description is stored right after the preview image. Following this section, there is a structure as follows:
 ```cpp
 struct ScenarioDesc {
-    uint32_t u1;    // mostly 0x21
+    uint32_t size;  // The size of this struct + the following compressed section 
     uint32_t type;  // 0 if the description is stored as compressed text,
                     // 1 if the index is used to display the description.
     uint32_t index; // An index into a global string table (sh.tex)
