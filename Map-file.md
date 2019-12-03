@@ -24,9 +24,21 @@ struct ScenarioDesc {
     uint32_t type;  // 0 if the description is stored as compressed text,
                     // 1 if the index is used to display the description.
     uint32_t index; // An index into a global string table (sh.tex)
-    uint32_t u2;    // always 0x3E8
+    uint32_t u1;    // always 0x3E8
     // The section containing the compressed text starts here. It is always
     // present, even if the index is being used instead.
+};
+```
+* One of the sections (right after the starting goods etc.) contains the list of
+messages/events, each of them taking up 188 bytes:
+```cpp
+struct Event {
+    uint32_t startingMonth;
+    uint32_t startingYear;
+    uint32_t u1;
+    uint32_t u2;
+    uint32_t index; // may change for selected character etc.
+    // probably a list of winning conditions following
 };
 ```
 * At the very end of the file, the filename is encoded for campaign missions,
