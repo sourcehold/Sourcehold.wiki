@@ -6,8 +6,19 @@ a good resource to check out how it works is https://github.com/madler/zlib/blob
 Here's some stuff I found out, assuming 160x160 map size
 and no scenario description is given:
 
-#### Random stuff (TODO)
-* The file is composed of multiple sections, all of them are compressed. They start
+## File layout (TODO)
+#### Header
+The header is very simple. It starts with the following struct:
+```cpp
+struct MapHeader {
+    uint32_t magic;  // 0xFFFFFFFF
+    uint32_t length; // size of the following section in bytes
+};
+```
+and continues with the compressed preview image.
+
+#### Map Sections
+The file is composed of multiple sections, all of them are compressed. They start
 with a 12-byte header (3 x uint32_t):
 ```cpp
 struct SectionHeader {
@@ -17,19 +28,24 @@ struct SectionHeader {
     // PKWARE-compressed chunk starts here
 };
 ```
-* The scenario description is stored right after the preview image. Following this section, there is a structure as follows:
+Compressed sections are very easy to identify, just search for the pattern `0x00 0x04`, `0x00 0x05` or `0x00 0x06` to
+find the start of the PKWARE-data.
+
+#### Scenario description
+The scenario description is stored right after the preview image. Following this section, there is a structure as follows:
 ```cpp
 struct ScenarioDesc {
-    uint32_t size;  // The size of this struct + the following compressed section 
-    uint32_t type;  // 0 if the description is stored as compressed text,
-                    // 1 if the index is used to display the description.
-    uint32_t index; // An index into a global string table (sh.tex)
-    uint32_t u1;    // always 0x3E8
+    uint32_t size;           // The size of this struct + the following compressed section 
+    uint32_t useStringTable; // 1 if the index is used instead of the compressed text
+    uint32_t index;          // An index into a global string table (from sh.tex, see the "Stronghold asset formats" wiki page)
+    uint32_t u1;             // always 0x3E8
     // The section containing the compressed text starts here. It is always
     // present, even if the index is being used instead.
 };
 ```
-* One of the sections (right after the starting goods etc.) contains the list of
+
+#### Messages
+One of the sections (right after the starting goods etc.) contains the list of
 messages/events, each of them taking up 188 bytes:
 ```cpp
 struct Event {
@@ -38,9 +54,11 @@ struct Event {
     uint32_t u1;
     uint32_t u2;
     uint32_t index; // may change for selected character etc.
-    // probably a list of winning conditions following
+    char data[168]; // probably a list of winning conditions following
 };
 ```
+
+## Random stuff (TODO)
 * At the very end of the file, the filename is encoded for campaign missions,
 every other defaults to "mission9.map"
 * The map data is stored in two halves, i.e. top-right edge and bottom-left edge
