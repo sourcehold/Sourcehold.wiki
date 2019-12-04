@@ -37,7 +37,7 @@ The scenario description is stored right after the preview image. Following this
 struct ScenarioDesc {
     uint32_t size;           // The size of this struct + the following compressed section 
     uint32_t useStringTable; // 1 if the index is used instead of the compressed text
-    uint32_t index;          // An index into a global string table (from sh.tex, see the "Stronghold asset formats" wiki page)
+    uint32_t index;          // An index into a global string table (from stronghold.mlb, see the "Stronghold asset formats" wiki page)
     uint32_t u1;             // always 0x3E8
     // The section containing the compressed text starts here. It is always
     // present, even if the index is being used instead.
