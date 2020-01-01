@@ -136,3 +136,8 @@ the file is filled with zeros, change the following offsets.
 * 0x26E: Number of unlocked campaign missions (economic, 22-25)
 * 0x266: Speech volume (uint8, 0-100)
 * 0x292: Mouse pointer (uint8, 1 or 2)
+
+## Music
+Songs (.raw file ending) are stored as 16-bit unsigned PCM at 44100 hz.
+
+Sound effects are encoded in IMA ADPCM and stored as standard wav files.
