@@ -1,4 +1,4 @@
-# File formats
+# Stronghold file formats
 The following descriptions assume little-endian is used.
 
 - [[Config file (.cfg)|Config file]]
